@@ -6,16 +6,16 @@ export const profile = {
   role: 'Mechanical Engineer',
   location: 'Boston, MA',
   intro:
-    "I'm an engineer with a master's in mechatronics. I've come to love human-centered design, especially when it comes to figuring out how robots can help people.",
+    "As an engineer, I'm especially interested in human-centered design, and how robotics can be used to help people around the world.",
   email: 'minney.c@northeastern.edu',
   linkedin: 'https://www.linkedin.com/in/charlie-minney/',
   resume:
     'https://docs.google.com/document/d/1nEl97eYApu8INsRKnTFTHA6Q70rn9h5LJVLJ6ilZfRk/edit?usp=sharing',
   portrait: '/images/about/portrait.jpg',
   about: [
-    'I am an undergraduate Mechanical Engineer at Northeastern University pursuing a masters in Mechatronics.',
-    "I've always loved creating, whether it's a first-person-view drone or mechanically transforming shoes. I hope to create technology that makes a difference while centering the philosophy, I've come to love, of human centered design. I've pursued this passion primarily in school, work, and clubs through electronics, various CAD softwares, and lots of 3D printing.",
-    'In addition to my academic pursuits, I enjoy spending time with my dog, drawing, connecting with nature through hiking and traveling, and finding peace through exercise like rowing.',
+    "I'm in my last semester of a master's in mechatronics at Northeastern University, after finishing my undergrad in mechanical engineering in December 2025.",
+    "Growing up, I drove my mom a little crazy by taking apart just about everything I could get my hands on. Eventually we figured out I just needed a better outlet, and that turned into my love for engineering, from building a first-person-view drone to designing shoes that mechanically transform. I want to use that to help build a world I'd actually want to live in. For me, that means making technology that puts its users first and makes a real difference in their lives.",
+    "Outside of school, I'm usually picking up a new hobby like photography or crocheting, hanging out with my dog, or getting outside to hike and travel.",
   ],
 }
 
