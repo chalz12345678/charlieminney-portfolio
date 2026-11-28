@@ -12,6 +12,9 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 // Coverflow: the section pins to the screen and scrolling down moves through
 // the projects. The centre card faces you; the rest fan back on either side.
 // While pinned, arrow keys, sideways swipes, and clicking a side card glide it to the centre.
+// On touch screens the section doesn't pin: scrolling up and down just passes it, and the
+// cards move only by swiping or tapping. Linking cards to the phone's native scroll made
+// them trail a frame behind the page, which read as stutter.
 export default function ProjectDeck({ projects }: { projects: Project[] }) {
   const root = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLOListElement>(null)
@@ -40,16 +43,21 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
     let offset = 0
     let dragging = false
     let tween = 0
+    // touch screens: which card is centred, since the page scroll doesn't decide it there
+    const scrollDriven = !window.matchMedia('(pointer: coarse)').matches
+    let base = 0
 
     const scrolled = () => window.scrollY - top
+    const basePos = () => (scrollDriven ? scrolled() / step : base)
     const pinned = () => {
       const s = scrolled()
+      if (!scrollDriven) return Math.abs(s) < window.innerHeight * 0.5
       return s >= -2 && s <= step * (n - 1) + 2
     }
 
     const update = () => {
       frame = 0
-      const raw = scrolled() / step + offset
+      const raw = basePos() + offset
       // rubber-band a little past the first and last card while dragging
       const p = raw < 0 ? raw * 0.3 : raw > n - 1 ? n - 1 + (raw - n + 1) * 0.3 : raw
       const pos = clamp(p, -0.4, n - 0.6)
@@ -92,13 +100,42 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
       headingTimer = window.setTimeout(() => (heading = null), seconds * 1000 + 200)
     }
 
+    // Make card `to` the base, then ease the visual offset from where the cards are now to zero.
+    const glideOffset = (to: number, duration: number, easing: (t: number) => number) => {
+      cancelAnimationFrame(tween)
+      const pos = basePos() + offset
+      if (scrollDriven) {
+        // the section is pinned, so this jump of the page scroll is invisible
+        const lenis = getLenis()
+        const y = top + to * step
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
+        else window.scrollTo(0, y)
+      } else base = to
+      offset = pos - to
+      const from = offset
+      lock(to, duration)
+      const start = performance.now()
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / (duration * 1000))
+        offset = from * (1 - easing(t))
+        update()
+        if (t < 1) tween = requestAnimationFrame(tick)
+        else {
+          offset = 0
+          heading = null
+        }
+      }
+      tween = requestAnimationFrame(tick)
+    }
+
     const go = (i: number, opts: Glide = {}) => {
       // one glide at a time: presses while a card is still moving are ignored
       if (heading !== null && !opts.force) return
       const to = clamp(i, 0, n - 1)
-      const p = scrolled() / step
+      const p = basePos() + offset
       if (to === Math.round(p) && Math.abs(p - to) < 0.02) return
       const duration = opts.duration ?? Math.min(1.2, 0.5 + Math.abs(to - p) * 0.15) // longer for longer trips
+      if (!scrollDriven) return glideOffset(to, duration, opts.easing ?? inOut)
       lock(to, duration)
       const target = top + to * step
       const lenis = getLenis()
@@ -127,7 +164,8 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
       row.style.height = `${h}px`
       w = cards[0].offsetWidth
       step = Math.round(vh * 0.5)
-      el.style.height = `${vh + step * (n - 1)}px`
+      el.style.height = scrollDriven ? `${vh + step * (n - 1)}px` : ''
+      el.dataset.pin = String(scrollDriven)
       top = el.getBoundingClientRect().top + window.scrollY
       update()
     }
@@ -138,6 +176,7 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
     ro.observe(document.body)
 
     const onScroll = () => {
+      if (!scrollDriven) return
       requestUpdate()
       // settle on the nearest card once scrolling stops
       clearTimeout(idle)
@@ -157,7 +196,7 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
 
     // sideways trackpad swipe: cards follow the fingers, then settle on the nearest one
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !pinned()) return
+      if (!scrollDriven || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !pinned()) return
       e.preventDefault() // also stops the browser's swipe-to-go-back
       e.stopPropagation() // keep the swipe's small vertical drift away from smooth scroll
       heading = null // the user takes over from any glide in progress
@@ -178,11 +217,11 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
       samples = []
       // only when the coverflow is (nearly) pinned on screen
       const s = scrolled()
-      if (s < -60 || s > step * (n - 1) + 60) return
+      if (scrollDriven && (s < -60 || s > step * (n - 1) + 60)) return
       cancelAnimationFrame(tween)
       startX = e.touches[0].clientX
       startY = e.touches[0].clientY
-      startPos = scrolled() / step + offset // pick up exactly where the cards are now
+      startPos = basePos() + offset // pick up exactly where the cards are now
       samples = [{ t: performance.now(), x: startX }]
     }
     const onTouchMove = (e: TouchEvent) => {
@@ -200,7 +239,7 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
       }
       if (axis !== 'x') return
       // move the cards only; the page scroll is left alone during the drag
-      offset = startPos - dx / spacing() - scrolled() / step
+      offset = startPos - dx / spacing() - basePos()
       requestUpdate()
       const now = performance.now()
       samples.push({ t: now, x })
@@ -215,32 +254,11 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
       const last = samples[samples.length - 1]
       const v = last && first && last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0 // px per ms
       samples = []
-      const pos = scrolled() / step + offset
+      const pos = basePos() + offset
       // project the flick forward, then settle on that card (at most one past where you let go)
       const projected = pos - (v * 200) / spacing()
       const to = clamp(clamp(Math.round(projected), Math.floor(pos) - 1, Math.ceil(pos) + 1), 0, n - 1)
-      // Move the page scroll straight to that card. The section is pinned, so this jump is
-      // invisible; then ease the visual offset down to zero so the cards glide into place.
-      const lenis = getLenis()
-      const y = top + to * step
-      if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
-      else window.scrollTo(0, y)
-      offset = pos - to
-      const from = offset
-      const duration = 0.45 + Math.min(0.35, Math.abs(from) * 0.25)
-      lock(to, duration)
-      const start = performance.now()
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / (duration * 1000))
-        offset = from * (1 - out(t))
-        update()
-        if (t < 1) tween = requestAnimationFrame(tick)
-        else {
-          offset = 0
-          heading = null
-        }
-      }
-      tween = requestAnimationFrame(tick)
+      glideOffset(to, 0.45 + Math.min(0.35, Math.abs(pos - to) * 0.25), out)
     }
 
     measure()

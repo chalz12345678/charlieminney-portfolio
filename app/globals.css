@@ -1402,17 +1402,13 @@ ol {
 .pgrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 24px;
+  gap: 40px 24px;
   padding-bottom: clamp(96px, 14vh, 160px);
 }
 
 .pgrid__card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: #050505;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  transition: border-color 300ms var(--ease-out), translate 300ms var(--ease-out);
+  display: grid;
+  gap: 14px;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1457,44 +1453,13 @@ ol {
   transition: translate 400ms var(--ease-out) 40ms;
 }
 
-.pgrid__body {
-  flex: 1;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  padding: 16px 18px 20px;
-}
-
-.pgrid__body .flow__count {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 4px 12px;
-}
-
-.pgrid__body .flow__count span:last-child {
-  text-align: right;
-}
-
 .pgrid__title {
   font-size: clamp(19px, 1.6vw, 22px);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
-/* no hover on touch screens, so the description sits in the card instead */
-.pgrid__summary {
-  display: none;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .pgrid__card:hover {
-    border-color: rgb(255 255 255 / 0.2);
-    translate: 0 -2px;
-  }
   .pgrid__card:hover .pgrid__overlay {
     opacity: 1;
   }
@@ -1510,9 +1475,6 @@ ol {
 @media (hover: none) {
   .pgrid__overlay {
     display: none;
-  }
-  .pgrid__summary {
-    display: block;
   }
 }
 

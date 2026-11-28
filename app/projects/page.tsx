@@ -8,7 +8,6 @@ const intro = 'Everything I’ve built, from my undergrad capstone back to my hi
 export const metadata: Metadata = { title: 'Projects', description: intro }
 
 export default function ProjectsPage() {
-  const n = String(projects.length).padStart(2, '0')
   return (
     <article className="art">
       <header className="wrap art__head" data-enter>
@@ -40,21 +39,7 @@ export default function ProjectsPage() {
                     </span>
                   </div>
                 </div>
-                <div className="pgrid__body">
-                  <p className="mono flow__count">
-                    <span>
-                      {String(i + 1).padStart(2, '0')} / {n}
-                    </span>
-                    <span>{p.context}</span>
-                  </p>
-                  <h2 className="pgrid__title">{p.title}</h2>
-                  <p className="pgrid__summary">{p.summary}</p>
-                  <ul className="tags">
-                    {p.tags.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
+                <h2 className="pgrid__title">{p.title}</h2>
               </Link>
             </li>
           ))}
