@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { asset } from '@/lib/asset'
+import { img } from '@/lib/asset'
 import type { Project } from '@/lib/content'
 import { getLenis } from '@/lib/lenis'
 
@@ -305,7 +305,7 @@ export default function ProjectDeck({ projects }: { projects: Project[] }) {
                 onFocus={(e) => i !== active && e.currentTarget.matches(':focus-visible') && goTo.current(i)}
               >
                 <div className="flow__media">
-                  <img src={asset(proj.cover.src)} alt={proj.cover.alt} loading={i < 3 ? 'eager' : 'lazy'} />
+                  <img {...img(proj.cover.src, '360px')} alt={proj.cover.alt} loading={i < 3 ? 'eager' : 'lazy'} />
                   <div className="flow__overlay">
                     <p>{proj.summary}</p>
                     <span className="mono flow__cta">

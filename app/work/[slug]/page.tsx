@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SectionLink from '@/components/SectionLink'
-import { asset } from '@/lib/asset'
+import { img } from '@/lib/asset'
 import { projects } from '@/lib/content'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className={p.cover2 ? 'project__cover project__cover--pair' : 'project__cover'}>
           {[p.cover, p.cover2].filter(Boolean).map((c, n) => (
             <figure key={c!.src}>
-              <img src={asset(c!.src)} alt={c!.alt} />
+              <img {...img(c!.src, '(max-width: 760px) 100vw, 1200px')} alt={c!.alt} />
               {p.parts?.[n] && (
                 <figcaption className="mono">
                   <span className="accent">{String.fromCharCode(65 + n)}</span> {p.parts[n].title}
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.gallery.map((g) => (
               <figure key={g.src}>
                 <div className="gallery__frame">
-                  <img src={asset(g.src)} alt={g.alt} />
+                  <img {...img(g.src, '(max-width: 760px) 100vw, 600px')} alt={g.alt} loading="lazy" />
                 </div>
                 {g.caption && <figcaption>{g.caption}</figcaption>}
               </figure>
@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: Props) {
               {part.gallery.map((g) => (
                 <figure key={g.src}>
                   <div className="gallery__frame">
-                    <img src={asset(g.src)} alt={g.alt} />
+                    <img {...img(g.src, '(max-width: 760px) 100vw, 600px')} alt={g.alt} loading="lazy" />
                   </div>
                   {g.caption && <figcaption>{g.caption}</figcaption>}
                 </figure>

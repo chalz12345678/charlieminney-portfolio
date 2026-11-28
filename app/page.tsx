@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Experience from '@/components/Experience'
 import ProjectDeck from '@/components/ProjectDeck'
 import SectionLink from '@/components/SectionLink'
-import { asset } from '@/lib/asset'
+import { img } from '@/lib/asset'
 import { experience, profile, projects, skills } from '@/lib/content'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -90,7 +90,7 @@ export default function Home() {
         <div className="wrap about">
           <div className="about__photo" data-reveal="image">
             <img
-              src={asset(profile.portrait)}
+              {...img(profile.portrait, '(max-width: 760px) 100vw, 40vw')}
               alt="Charlie standing by a glacial lake with mountains behind"
               loading="lazy"
               data-speed="-0.08"

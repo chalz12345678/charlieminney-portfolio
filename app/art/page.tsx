@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { asset } from '@/lib/asset'
+import { img } from '@/lib/asset'
 import { artwork } from '@/lib/content'
 
 export const metadata: Metadata = { title: artwork.title, description: artwork.intro }
@@ -27,7 +27,7 @@ export default function ArtPage() {
         <ul className="masonry">
           {artwork.pieces.map((a, i) => (
             <li key={a.src} data-reveal="image" style={{ '--i': i % 3 } as React.CSSProperties}>
-              <img src={asset(a.src)} alt={a.alt} loading={i < 3 ? 'eager' : 'lazy'} />
+              <img {...img(a.src, '(max-width: 760px) 50vw, 33vw')} alt={a.alt} loading={i < 3 ? 'eager' : 'lazy'} />
             </li>
           ))}
         </ul>
