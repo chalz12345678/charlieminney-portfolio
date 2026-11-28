@@ -9,7 +9,7 @@ import { profile } from '@/lib/content'
 type Item = { label: string } & ({ id: string } | { href: string })
 
 const links: Item[] = [
-  { id: 'work', label: 'Projects' },
+  { href: '/projects/', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'about', label: 'About' },
   { href: '/art/', label: 'Art & Photography' },
