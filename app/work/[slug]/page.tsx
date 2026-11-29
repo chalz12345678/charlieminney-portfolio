@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SectionLink from '@/components/SectionLink'
-import { img } from '@/lib/asset'
+import { asset, img } from '@/lib/asset'
 import { projects } from '@/lib/content'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -110,11 +110,24 @@ export default async function ProjectPage({ params }: Props) {
       {p.gallery.length > 0 && (
         <section className="block wrap">
           <h2 className="label">Process</h2>
-          <div className="gallery">
+          <div className={p.evenGallery ? 'gallery gallery--even' : 'gallery'}>
             {p.gallery.map((g) => (
               <figure key={g.src}>
                 <div className="gallery__frame">
-                  <img {...img(g.src, '(max-width: 760px) 100vw, 600px')} alt={g.alt} loading="lazy" />
+                  {g.video ? (
+                    <video
+                      src={asset(g.video)}
+                      poster={asset(g.src)}
+                      aria-label={g.alt}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img {...img(g.src, '(max-width: 760px) 100vw, 600px')} alt={g.alt} loading="lazy" />
+                  )}
                 </div>
                 {g.caption && <figcaption>{g.caption}</figcaption>}
               </figure>
@@ -135,7 +148,20 @@ export default async function ProjectPage({ params }: Props) {
               {part.gallery.map((g) => (
                 <figure key={g.src}>
                   <div className="gallery__frame">
+                    {g.video ? (
+                    <video
+                      src={asset(g.video)}
+                      poster={asset(g.src)}
+                      aria-label={g.alt}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
                     <img {...img(g.src, '(max-width: 760px) 100vw, 600px')} alt={g.alt} loading="lazy" />
+                  )}
                   </div>
                   {g.caption && <figcaption>{g.caption}</figcaption>}
                 </figure>

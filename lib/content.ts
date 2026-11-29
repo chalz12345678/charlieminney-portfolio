@@ -19,7 +19,8 @@ export const profile = {
   ],
 }
 
-export type Image = { src: string; alt: string; caption?: string }
+// `video`: a short silent clip that loops like a GIF; `src` is then its still poster frame
+export type Image = { src: string; alt: string; caption?: string; video?: string }
 export type Pair = { title: string; text: string }
 
 export type Project = {
@@ -37,6 +38,8 @@ export type Project = {
   gallery: Image[]
   // a second cover shown beside the first, for a card that holds two projects
   cover2?: Image
+  // keep every gallery photo in the grid (by default an odd-count gallery shows its first photo full width)
+  evenGallery?: boolean
   // separate small projects grouped under one card, each with its own write-up
   parts?: { title: string; text: string; gallery: Image[] }[]
   link?: { label: string; href: string }
@@ -324,6 +327,71 @@ export const projects: Project[] = [
         "A view of the first prototype's internals and custom PLA+ 3D printed frame."
       ),
       img('combat-robot', '03.jpg', 'Fully assembled second prototype', 'External of the fully assembled second prototype.'),
+    ],
+  },
+  {
+    slug: 'combat-robotics-year-2',
+    evenGallery: true,
+    context: 'Extracurricular club',
+    title: 'Combat Robotics Year 2',
+    summary:
+      "After winning our university's 1 lb league, we moved up to a 3 lb undercutter called T-Bone and took it to NHRL, the biggest combat robotics competition, twice. I sourced the electronics, and the second time we showed up under weight with a fully working robot.",
+    tags: ['Electronics sourcing', 'NHRL', 'Beetleweight', 'Team of 3'],
+    facts: [
+      { label: 'Robot', value: 'T-Bone, beetleweight (3 lb)' },
+      { label: 'Weapon', value: 'Undercutter, S7 tool steel impactor' },
+      { label: 'Competed', value: 'NHRL, February and April 2025' },
+      { label: 'My role', value: 'Electronics sourcing' },
+    ],
+    cover: img('combat-robot-2', '01.jpg', 'Black 3D printed beetleweight combat robot with four spiked wheels and a steel spinner'),
+    overview:
+      "After a year of competing in our university's 1 lb league, our team of three wanted to take what we'd learned, move up to the next weight class, and take on a more intense competition. That became T-Bone, a 3 lb undercutter: a horizontal spinner that sits low to the floor and hits with an S7 tool steel impactor. We took it to NHRL, the biggest combat robotics competition, twice that spring. I was in charge of sourcing the electronics, including four Repeat Drive Pro brushless drive motors, a T-Motor F60 Pro V weapon motor, Repeat AM32 and Lumenier ESCs, and a Tattu 4S LiPo. Our first trip in February taught us a lot of hard lessons, and by April we showed up under weight with a fully working robot.",
+    challenges: [
+      {
+        title: 'Time Management',
+        text: 'We set unrealistic deadlines and were still putting T-Bone together at our first NHRL in February, so we had to forfeit our first match. In our second match, only one side of the drive was working.',
+      },
+      {
+        title: 'Losing the Big Picture',
+        text: "We were so focused on individual parts that we lost track of the robot as a whole. In February we came in over weight because we'd left the wheel cleats out of our estimate and underestimated the chassis.",
+      },
+      {
+        title: 'Shearing Hubs',
+        text: 'In April, our 3D printed TPU wheel hubs sheared off the motor shafts after a single hit. We tightened the clamp hubs until the nuts dug into the TPU, held the shaft with three set screws, and even superglued them on, but nothing held.',
+      },
+      {
+        title: 'Melting Weapon Gear',
+        text: 'The weapon was driven by a gear train of two TPU gears. The weapon motor got hot enough to melt the press-fit gear on its shaft, and the two TPU gears rubbing against each other created a lot of friction.',
+      },
+    ],
+    solutions: [
+      {
+        title: 'Planning Around Competition Day',
+        text: 'I pushed for better time management. For April, we treated competition day as the real deadline and worked backwards from it. We passed safety on the first try and had a working robot for both of our matches.',
+      },
+      {
+        title: 'Keeping the Big Picture',
+        text: 'This time we weighed parts in CAD early, cleats included, and lightened the chassis. The biggest single saving was the weapon ESC: we dropped a heavier one that had been recommended to us for a lighter one and saved around 50 g. T-Bone was under weight from the start in April.',
+      },
+      {
+        title: 'Metal Hubs',
+        text: "We decided we had pushed 3D printing as far as it could go for this part. No matter how well we engineered them, even with our three set screw design, printed hubs couldn't take the forces being put on them. The hubs had to be metal, which meant either outsourcing them or machining them ourselves.",
+      },
+      {
+        title: 'Nylon and TPU Gear Pair',
+        text: 'People we talked to at the competition recommended pairing one nylon gear with one TPU gear instead of two gears of the same material. The mixed pair creates less friction and handles the heat better.',
+      },
+    ],
+    gallery: [
+      img('combat-robot-2', '02.jpg', 'Brushless motors, speed controllers, and a LiPo battery laid out on a table', 'The electronics I sourced, laid out before assembly.'),
+      img('combat-robot-2', '03.jpg', 'Printed chassis with drive motors, receiver, and ESCs beside it', 'Fitting the electronics into the 3D printed chassis.'),
+      img('combat-robot-2', '04.jpg', 'T-Bone partly assembled with wiring exposed on a workbench', 'Wiring T-Bone together on the bench.'),
+      img('combat-robot-2', '05.jpg', 'Bottom plate of the robot with wiring and lever connectors', 'Exploring WAGO lever connectors to connect our electronics.'),
+      { ...img('combat-robot-2', 'clip-1.jpg', 'T-Bone driving around on a shop floor', 'Drive testing in the shop.'), video: '/images/combat-robot-2/clip-1.mp4' },
+      { ...img('combat-robot-2', 'clip-2.jpg', 'Low angle view of T-Bone driving toward the camera'), video: '/images/combat-robot-2/clip-2.mp4' },
+      { ...img('combat-robot-2', 'clip-3.jpg', 'T-Bone driving inside the club test arena', "Testing in our club's arena before NHRL."), video: '/images/combat-robot-2/clip-3.mp4' },
+      img('combat-robot-2', '06.jpg', 'T-Bone on a table at the competition showing damage from a hit', 'Damage after taking a hit during a match.'),
+      img('combat-robot-2', '07.jpg', 'Close-up of the sheared-off top of the machined tool steel weapon', 'The top of our machined tool steel weapon, sheared off.'),
     ],
   },
   {

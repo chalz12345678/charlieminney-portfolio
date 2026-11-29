@@ -1294,7 +1294,7 @@ ol {
   align-content: start;
 }
 
-.gallery figure:first-child:nth-last-child(odd),
+.gallery:not(.gallery--even) figure:first-child:nth-last-child(odd),
 .gallery figure:only-child {
   grid-column: 1 / -1;
 }
@@ -1305,7 +1305,9 @@ ol {
   background: var(--surface);
 }
 
-.gallery__frame img {
+.gallery__frame img,
+.gallery__frame video {
+  display: block;
   width: 100%;
   max-height: 80vh;
   object-fit: contain;
