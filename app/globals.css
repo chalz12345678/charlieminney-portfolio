@@ -1034,14 +1034,15 @@ ol {
 /* ---------- About ---------- */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 6vw, 96px);
+  /* photo column exactly as wide as the photo, so no dead space before the text */
+  grid-template-columns: min(360px, 38%) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: start;
   padding-bottom: clamp(96px, 14vh, 160px);
 }
 
 .about__photo {
-  width: min(100%, 360px);
+  width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--radius);
