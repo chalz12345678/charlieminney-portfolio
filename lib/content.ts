@@ -275,7 +275,7 @@ export const projects: Project[] = [
   {
     slug: 'combat-robot',
     context: 'Extracurricular club',
-    title: 'Combat Robot',
+    title: 'Combat Robotics Year 1',
     summary:
       "An antweight combat robot with a powerful horizontal spinner and four-wheel drive. The design ended up winning our university's antweight division title!",
     tags: ['SolidWorks', 'DFMA', '3D printing', 'Team of 3'],

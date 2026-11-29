@@ -90,8 +90,8 @@ export default function Home() {
         <div className="wrap about">
           <div className="about__photo" data-reveal="image">
             <img
-              {...img(profile.portrait, '(max-width: 760px) 100vw, 40vw')}
-              alt="Charlie standing by a glacial lake with mountains behind"
+              {...img(profile.portrait, '(max-width: 760px) 190vw, 75vw')}
+              alt="Charlie in a pine forest"
               loading="lazy"
               data-speed="-0.08"
             />
